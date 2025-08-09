@@ -1,8 +1,8 @@
-# API RESTful para Cadastro de Produtos
+# API RESTful para Cadastro de Veterinários 
 
 ## Descrição
 
-Essa API tem como objetivo permitir o cadastro e gerenciamento de produtos. Ela oferece endpoints para criar, listar, atualizar e excluir produtos.
+Essa API tem como objetivo permitir o cadastro e gerenciamento de Veterinários. Ela oferece endpoints para criar e monstrar o veterinários 
 
 ## 🚀 Tecnologias Utilizadas
 
@@ -13,10 +13,8 @@ Essa API tem como objetivo permitir o cadastro e gerenciamento de produtos. Ela 
 
 ### Funcionalidades:
 
-- **Cadastro de produtos** (POST)
-- **Listagem de produtos** (GET)
-- **Atualização de produto** (PUT)
-- **Remoção de produto** (DELETE)
+- **Cadastro de veterinários** (POST)
+- **Listagem de veterinários** (GET)
 
 ---
 
@@ -28,38 +26,19 @@ Essa API tem como objetivo permitir o cadastro e gerenciamento de produtos. Ela 
 
 - **Método:** `POST`
 - **Rota:** `/api/cadastro`
-- **Descrição:** Cadastra um novo produto.
 - **Corpo da requisição:**
   ```json
   {
-    "nome": "Produto Exemplo",
-    "descricao": "Descrição do produto",
-    "preco": 199.99,
-    "emEstoque": true
+    "nome": "veterinario Exemplo",
+    "CRMV": "Descrição do produto",
+    "Telefone": (11) 99281972,
+    "Email": true
   }
 
 
-### 2. ▶️ **Listar todos os produtos**
+### 2. ▶️ **Listar todos os Veterinários**
 - **Método:** `GET`
 - **Rota:** `/api/produtos`
-- **Descrição:** Retorna todos os produtos cadastrados.
+- **Descrição:** Retorna todos os veterinários cadastrados.
 
-
-### 3. ▶️ **Atualizar um produto**
-- **Método:** `PUT`
-- **Rota:** `/api/cadastro/:id`
-- **Descrição:** Atualiza as informações de um produto específico.
-- **Corpo da requisição:**
-  ```json  
-  {
-  "nome": "Produto Atualizado",
-  "descricao": "Nova descrição",
-  "preco": 249.99,
-   "emEstoque": false
-  }
-  
-### 4. ▶️ **Remover um produto**
-- **Método:** `DELETE  `
-- **Rota:** `/api/cadastro/:id`
-- **Descrição:** Remove um produto do cadastro.
 
