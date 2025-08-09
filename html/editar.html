@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VogueEdge - Editar Produto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/editar.css" />
+</head>
+<body>
+  <div class="form-container">
+    <h2>Editar Produto</h2>
+    
+    <form id="editForm" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+
+      <div class="form-group">
+        <label for="preco">Preço:</label>
+        <input type="number" id="preco" name="preco" step="0.01" required />
+      </div>
+
+      <div class="form-group">
+        <label for="descricao">Descrição:</label>
+        <input type="text" id="descricao" name="descricao" required />
+      </div>
+
+      <div class="form-group">
+        <label for="emEstoque">Em Estoque:</label>
+        <select id="emEstoque" name="emEstoque" required>
+          <option value="true">Sim</option>
+          <option value="false">Não</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="imagem">Imagem (opcional):</label>
+        <input type="file" id="imagem" name="imagem" accept="image/*" />
+      </div>
+
+      <button type="submit">Salvar Alterações</button>
+    </form>
+
+    <div id="message" class="message"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('editForm');
+    const messageDiv = document.getElementById('message');
+    const urlParams = new URLSearchParams(window.location.search);
+    const produtoId = urlParams.get('id');
+
+    async function carregarProduto() {
+      try {
+        const res = await fetch(`http://localhost:4000/produtos/consulta/${produtoId}`);
+        if (!res.ok) throw new Error('Produto não encontrado');
+
+        const produto = await res.json();
+
+        form.nome.value = produto.nome;
+        form.preco.value = produto.preco;
+        form.descricao.value = produto.descricao;
+        form.emEstoque.value = produto.emEstoque.toString();
+      } catch (error) {
+        messageDiv.textContent = error.message;
+        messageDiv.style.color = '#e74c3c';
+      }
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      const formData = new FormData();
+      formData.append("nome", form.nome.value);
+      formData.append("preco", form.preco.value);
+      formData.append("descricao", form.descricao.value);
+      formData.append("emEstoque", form.emEstoque.value);
+
+      const imagemFile = form.imagem.files[0];
+      if (imagemFile) {
+        formData.append("imagem", imagemFile);
+      }
+
+      try {
+        const response = await fetch(`http://localhost:4000/produtos/atualizar/${produtoId}`, {
+          method: 'PUT',
+          body: formData
+        });
+
+        if (response.ok) {
+          messageDiv.textContent = 'Produto atualizado com sucesso!';
+          messageDiv.style.color = '#4CAF50';
+
+          setTimeout(() => {
+            window.location.href = 'listaPod.html';
+          }, 1000);
+        } else {
+          const erro = await response.json();
+          messageDiv.textContent = `Erro: ${erro.erro || erro.message || 'Erro desconhecido'}`;
+          messageDiv.style.color = '#e74c3c';
+        }
+      } catch (error) {
+        messageDiv.textContent = 'Erro na comunicação com o servidor!';
+        messageDiv.style.color = '#e74c3c';
+      }
+    });
+
+    carregarProduto();
+  </script>
+</body>
+</html>
